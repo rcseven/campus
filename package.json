@@ -1,0 +1,22 @@
+{
+	"name": "campus",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "My course app: timetable, review cards, quizzes, labs and grades",
+	"engines": {
+		"node": ">=26"
+	},
+	"scripts": {
+		"start": "node study.ts web",
+		"test": "node --test \"test/*.test.ts\"",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"mongodb": "^8.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.12",
+		"typescript": "^7.1.2"
+	}
+}
