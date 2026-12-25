@@ -1,0 +1,7 @@
+# Only what the app needs. Settings and secrets never go into an image
+*
+!package.json
+!package-lock.json
+!study.ts
+!src
+!migrations
