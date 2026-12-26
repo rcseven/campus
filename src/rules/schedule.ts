@@ -36,9 +36,9 @@ export const FRIDAY = { at: '20:30', minutes: 60 };
 const EARLY_EVENING = { at: '18:45', perWeek: 2 };
 const SATURDAY = ['08:00', '10:45', '14:00'];
 const LONGEST_EVENING_CLASS = 75;
-const WEEKS_AHEAD = 6;
-const EXAM_MOVES = 2;
-const EXAM_DAYS = 7;
+export const WEEKS_AHEAD = 6;
+export const EXAM_MOVES = 2;
+export const EXAM_DAYS = 7;
 
 /** A planned event with nothing special about it. */
 export const newEvent = (event: Pick<CourseEvent, 'id' | 'term' | 'week' | 'subject' | 'kind' | 'title'> & Partial<CourseEvent>, slot: Slot): CourseEvent => ({

@@ -1,5 +1,5 @@
 <p align="center">
-	<img src="assets/banner.svg" alt="Campus, the app behind my engineering course. Six pages: Today, Calendar, Cards, Quizzes, Labs and Grades" width="100%">
+	<img src="assets/banner.svg" alt="Campus, the app behind my engineering course. Seven pages: Today, Calendar, Cards, Quizzes, Labs, Grades and Rules" width="100%">
 </p>
 
 <p align="center">
@@ -93,6 +93,7 @@ Run these in the course folder. `./study` always picks Node 26, whatever the def
 | **Quizzes** | Quizzes and exams, with a timer | `./study start`<br>`./study submit` |
 | **Labs** | Labs and assignments, with a button that checks my work | `./study check`<br>`./study submit` |
 | **Grades** | The report card, with the reason for every lost point | `./study report` |
+| **Rules** | What to do and not to do when I'm busy, sick, away, ahead or late, with a search. Below it, the course's `handbook.md` as it is now | |
 
 ## How it works
 

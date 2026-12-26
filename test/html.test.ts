@@ -32,14 +32,23 @@ test('Markdown knows paragraphs, lists, headings and code', () => {
 	assert.equal(markdown('\r\n\r\n').text, '');
 });
 
+test('Markdown knows tables, and only with a line of dashes under the first row', () => {
+	assert.equal(
+		markdown('Before\n\n| Work | Due |\n| --- | ---: |\n| **Quiz** | <b> |\n| Lab | |\nafter').text,
+		'<p>Before</p><div class="scroll"><table><thead><tr><th>Work</th><th>Due</th></tr></thead><tbody><tr><td><strong>Quiz</strong></td><td>&lt;b&gt;</td></tr><tr><td>Lab</td><td></td></tr></tbody></table></div><p>after</p>'
+	);
+	assert.equal(markdown('| a | b |').text, '<p>| a | b |</p>');
+	assert.equal(markdown('a || b\n| c |').text, '<p>a || b | c |</p>');
+});
+
 test('whatever I type, no tag of my own gets through', () => {
-	const pieces = ['<script>', '</code>', '`', '**', '```\n', '\n', '- ', '1. ', '# ', '[', '](https://a.b', ')', '"', "'", '&', 'word ', '<a href="', '>'];
+	const pieces = ['<script>', '</code>', '`', '**', '```\n', '\n', '- ', '1. ', '# ', '[', '](https://a.b', ')', '"', "'", '&', 'word ', '<a href="', '>', '\n| a | b |\n| --- | --- |\n', '| '];
 	// A small generator with a fixed seed, so a failure can be repeated
 	let seed = 42;
 	const next = (max: number): number => (seed = (seed * 48_271) % 2_147_483_647) % max;
 	for (let round = 0; round < 3_000; round++) {
 		const source = Array.from({ length: 1 + next(14) }, () => pieces[next(pieces.length)]).join('');
-		const left = markdown(source).text.replace(/<\/?(p|ul|ol|li|h3|pre|code|strong)>|<a href="https:\/\/[^"<>]*" target="_blank" rel="noopener noreferrer">|<\/a>/g, '');
+		const left = markdown(source).text.replace(/<\/?(p|ul|ol|li|h3|pre|code|strong|table|thead|tbody|tr|th|td)>|<div class="scroll">|<\/div>|<a href="https:\/\/[^"<>]*" target="_blank" rel="noopener noreferrer">|<\/a>/g, '');
 		assert.doesNotMatch(left, /[<>"]/, JSON.stringify(source));
 	}
 });

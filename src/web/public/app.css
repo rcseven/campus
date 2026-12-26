@@ -1107,6 +1107,70 @@ summary::before {
 	border: 0;
 }
 
+/* Rules */
+section:has(> .rule) {
+	margin-top: 2rem;
+}
+.search > div {
+	display: flex;
+	align-items: end;
+	gap: 0.5rem;
+}
+.search input {
+	flex: 1;
+}
+.rule {
+	border-bottom: 1px solid var(--line);
+}
+.rule[open] {
+	padding-bottom: 1.25rem;
+}
+/* The arrow stays next to a title that needs two lines */
+.rule > summary {
+	flex-wrap: nowrap;
+	gap: 0 0.75rem;
+}
+.rule > summary:hover h3 {
+	color: var(--link);
+}
+.answer-short {
+	font-size: 1.0625rem;
+}
+.dos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	gap: 0 2rem;
+	margin: 1rem 0;
+}
+.dos h4 {
+	margin: 0;
+}
+.dos ul {
+	padding: 0;
+	list-style: none;
+}
+.dos li {
+	position: relative;
+	margin: 0.5rem 0;
+	padding-left: 1.5rem;
+}
+.dos li::before {
+	position: absolute;
+	left: 0;
+	font-weight: 700;
+}
+.do li::before {
+	color: var(--good);
+	content: '✓';
+}
+.dont li::before {
+	color: var(--bad);
+	content: '✕';
+}
+.scroll {
+	overflow-x: auto;
+}
+
 /* Between a phone and a wide screen, the side column goes below */
 @media (max-width: 64rem) {
 	.calendar,
@@ -1147,7 +1211,7 @@ summary::before {
 		z-index: 2;
 		inset: auto 0 0;
 		display: grid;
-		grid-template-columns: repeat(6, 1fr);
+		grid-template-columns: repeat(7, 1fr);
 		gap: 0;
 		padding-bottom: env(safe-area-inset-bottom);
 		border-top: 1px solid var(--line);

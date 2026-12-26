@@ -42,7 +42,7 @@ export const CARDS = { days: [0, 1, 2, 3, 4], from: '08:20', to: '08:35' };
 export const CARDS_SUBJECT = 'cards';
 
 /** Quizzes and labs stay open until this time on their day. */
-const CLOSES = '21:59';
+export const CLOSES = '21:59';
 
 export interface TermPlan {
 	term: number;

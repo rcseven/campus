@@ -21,9 +21,13 @@ const FENCE = /^\s*```/;
 const HEADING = /^#{1,6}\s+/;
 const BULLET = /^\s*[-*]\s+/;
 const NUMBER = /^\s*\d+[.)]\s+/;
+const ROW = /^\s*\|.*\|\s*$/;
+const DIVIDER = /^\s*\|(?:\s*:?-+:?\s*\|)+\s*$/;
 const startsBlock = (line: string): boolean => line.trim() === '' || [FENCE, HEADING, BULLET, NUMBER].some((pattern) => pattern.test(line));
 
-/** The small part of Markdown that questions, lab texts and cards need. HTML in the text is shown, never run. */
+const cells = (row: string): Html[][] => row.trim().slice(1, -1).split('|').map((cell) => inline(cell.trim()));
+
+/** The small part of Markdown that questions, lab texts, cards and the handbook need. HTML in the text is shown, never run. */
 export function markdown(source: string): Html {
 	const lines = source.replace(/\r\n?/g, '\n').split('\n');
 	const blocks: Html[] = [];
@@ -46,6 +50,9 @@ export function markdown(source: string): Html {
 		} else if (HEADING.test(line)) {
 			at++;
 			blocks.push(html`<h3>${inline(line.replace(HEADING, ''))}</h3>`);
+		} else if (ROW.test(line) && DIVIDER.test(lines[at + 1] ?? '')) {
+			const [head = '', , ...rows] = take((text) => ROW.test(text));
+			blocks.push(html`<div class="scroll"><table><thead><tr>${cells(head).map((cell) => html`<th>${cell}</th>`)}</tr></thead><tbody>${rows.map((row) => html`<tr>${cells(row).map((cell) => html`<td>${cell}</td>`)}</tr>`)}</tbody></table></div>`);
 		} else if (BULLET.test(line)) blocks.push(html`<ul>${list(BULLET)}</ul>`);
 		else if (NUMBER.test(line)) blocks.push(html`<ol>${list(NUMBER)}</ol>`);
 		else blocks.push(html`<p>${inline(take((text) => !startsBlock(text)).join(' '))}</p>`);

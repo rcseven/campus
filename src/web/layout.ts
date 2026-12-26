@@ -7,7 +7,8 @@ const ICONS = {
 	cards: html`<path d="M4 9h11v11H4zM8 9V4h12v11h-5" />`,
 	quizzes: html`<path d="M5 4h14v16H5zM8 9l1.5 1.5L12 8M14.5 9.5H16M8 15l1.5 1.5L12 14M14.5 15.5H16" />`,
 	labs: html`<path d="M9.5 4h5M10.5 4v5.5L5.5 18.6A1 1 0 0 0 6.4 20h11.2a1 1 0 0 0 .9-1.4l-5-9.1V4M8.3 14.5h7.4" />`,
-	grades: html`<path d="M6 20v-8M12 20V5M18 20v-5" />`
+	grades: html`<path d="M6 20v-8M12 20V5M18 20v-5" />`,
+	rules: html`<path d="M19 17V4H7a2 2 0 0 0-2 2v12.5M19 17H6.5a1.5 1.5 0 0 0 0 3H19zM9 8h6M9 11h4" />`
 };
 
 const NAV = [
@@ -16,7 +17,8 @@ const NAV = [
 	{ path: '/cards', name: 'Cards', icon: ICONS.cards },
 	{ path: '/quizzes', name: 'Quizzes', icon: ICONS.quizzes },
 	{ path: '/labs', name: 'Labs', icon: ICONS.labs },
-	{ path: '/grades', name: 'Grades', icon: ICONS.grades }
+	{ path: '/grades', name: 'Grades', icon: ICONS.grades },
+	{ path: '/rules', name: 'Rules', icon: ICONS.rules }
 ] as const;
 
 interface PageParts {

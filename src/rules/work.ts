@@ -14,9 +14,9 @@ export interface WorkWindow {
 	closesAt: Date | null;
 }
 
-const EARLY_MINUTES = 30;
+export const EARLY_MINUTES = 30;
 /** Questions that came after their slot had started are not my fault, so I get this long to do them. */
-const LATE_QUESTIONS_DAYS = 7;
+export const LATE_QUESTIONS_DAYS = 7;
 
 export function workWindow({ kind, publishedAt }: { kind: WorkKind; publishedAt: Date | null }, event: Pick<CourseEvent, 'kind' | 'startsAt'> | null, timeZone: string): WorkWindow {
 	if (!event) return { opensAt: null, dueAt: null, closesAt: null };

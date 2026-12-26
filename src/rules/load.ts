@@ -1,7 +1,7 @@
 /** The timetable is 8 hours 45 minutes a week. This is well above it. */
-const MANY_HOURS = 12;
-const MANY_ABSENCES = 3;
-const MANY_LATE = 3;
+export const MANY_HOURS = 12;
+export const MANY_ABSENCES = 3;
+export const MANY_LATE = 3;
 
 export interface Load {
 	minutesThisWeek: number;
